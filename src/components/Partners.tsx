@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Reveal from "@/components/Reveal";
+import Image from "next/image";
 
 type Partner = {
   name: string;
@@ -47,8 +48,10 @@ export default function Partners() {
                   aria-label={p.name}
                   title={p.name}
                 >
-                  <img
+                  <Image
                     src={p.logo}
+                    width={240}
+                    height={60}
                     alt={p.name}
                     className="h-10 w-auto object-contain opacity-80 transition group-hover:opacity-100"
                   />

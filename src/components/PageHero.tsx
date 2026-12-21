@@ -19,7 +19,7 @@ const PAGE_HERO_CONFIG: Record<PageKey, PageHeroConfig> = {
   },
   results: {
     title: "RESULTS",
-    subtitle: "過去の成績",
+    subtitle: "過去の戦績",
     image: "/hero-results.jpg",
   },
   teams: {
@@ -29,7 +29,7 @@ const PAGE_HERO_CONFIG: Record<PageKey, PageHeroConfig> = {
   },
   join: {
     title: "JOIN",
-    subtitle: "新歓情報",
+    subtitle: "メンバー募集",
     image: "/hero-join.jpg",
   },
   contact: {
@@ -61,7 +61,7 @@ export default function PageHero({ page }: Props) {
 
       {/* 中央テキスト */}
       <div className="relative z-10 flex h-full flex-col items-center justify-center text-center text-white">
-        <h1 className="text-3xl md:text-4xl font-semibold tracking-[0.2em] uppercase">
+        <h1 className="page-title uppercase">
           {cfg.title}
         </h1>
         <p className="mt-3 text-sm md:text-base tracking-wide">

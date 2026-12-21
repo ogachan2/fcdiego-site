@@ -16,7 +16,7 @@ const results: YearBlock[] = [
     items: [
       // ↓スクショから読めた範囲を初期投入。数値は要確認。
       "全国大学同好会サッカー選手権大会 九州予選 準優勝（ELAN）",
-      "全国大学同好会サッカー選手権大会 全国大会 10位 (ELAN)", // TODO: 要確認
+      "全国大学同好会サッカー選手権大会 全国大会 10位（ELAN）", // TODO: 要確認
     ],
   },
   {
@@ -88,14 +88,7 @@ export default function ResultsPage() {
     <>
     <PageHero page="results" />
     <div className="max-w-5xl mx-auto px-4 py-16 space-y-14">
-      <Reveal>
-        <header className="text-center space-y-3">
-          <h1 className="text-4xl font-extrabold tracking-tight">Results</h1>
-          <p className="text-neutral-600">
-            年度ごとの主な戦績を掲載しています。
-          </p>
-        </header>
-      </Reveal>
+
 
       {/* 目次（年ジャンプ） */}
       <Reveal>

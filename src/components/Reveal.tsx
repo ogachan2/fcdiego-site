@@ -11,10 +11,10 @@ type Props = {
 
 const variants: Variants = {
   hidden: (custom: { y: number }) => ({ opacity: 0, y: custom.y }),
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+  show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: "easeOut" } },
 };
 
-export default function Reveal({ children, delay = 0, y = 24, repeat = false }: Props) {
+export default function Reveal({ children, delay = 0, y = 12, repeat = false }: Props) {
   const controls = useAnimation();
   const ref = useRef<HTMLDivElement>(null);
 
@@ -32,7 +32,7 @@ export default function Reveal({ children, delay = 0, y = 24, repeat = false }: 
           }
         });
       },
-      { threshold: 0.15 } // ← これが正しい位置
+      { threshold: 0.08 } // ← これが正しい位置
     );
 
     io.observe(el);

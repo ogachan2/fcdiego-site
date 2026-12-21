@@ -31,7 +31,7 @@ export default function Footer() {
 
           {/* Instagram */}
           <Link
-            href="https://www.instagram.com/"
+            href="https://www.instagram.com/diego_pics_/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Instagramへ"

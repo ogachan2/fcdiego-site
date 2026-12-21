@@ -11,7 +11,7 @@ const navItems = [
   { href: "/about", label: "ABOUT", sub: "クラブ紹介" },
   { href: "/teams", label: "TEAMS", sub: "カテゴリ紹介" },
   { href: "/results", label: "RESULTS", sub: "過去の戦績" },
-  { href: "/join", label: "JOIN", sub: "新歓情報" },
+  { href: "/join", label: "JOIN", sub: "メンバー募集" },
   { href: "/contact", label: "CONTACT", sub: "お問い合わせ" },
 ] as const;
 
@@ -43,7 +43,7 @@ export default function Header() {
     <>
       <header
         className={[
-          "sticky top-0 z-50 border-b border-black/5 bg-white/80 backdrop-blur transition-all duration-300",
+          "sticky top-0 z-50 border-b border-black/5 bg-white/95 backdrop-blur-sm transition-all duration-300",
           scrolled ? "shadow-sm" : "shadow-none",
         ].join(" ")}
       >
@@ -70,7 +70,7 @@ export default function Header() {
             <span>F.C. DIEGO</span>
           </Link>
 
-          <nav className="relative hidden items-center rounded-full border border-neutral-200 bg-white/75 px-2 py-1.5 shadow-sm ring-1 ring-white/70 backdrop-blur sm:flex">
+          <nav className="relative hidden items-center rounded-full border border-neutral-200 bg-white/75 px-2 py-1.5 shadow-sm ring-1 ring-white/70 backdrop-blur lg:flex">
             {navItems.map((item) => {
               const active =
                 item.href === "/"
@@ -120,7 +120,7 @@ export default function Header() {
 
             <div className="ml-3 flex items-center gap-2 border-l border-neutral-200 pl-3">
               <a
-                href="https://www.instagram.com/"
+                href="https://www.instagram.com/diego_pics_/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Open Instagram"
@@ -143,11 +143,11 @@ export default function Header() {
 
           <button
             type="button"
-            aria-label="Open menu"
+            aria-label="メニューを開く"
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen(true)}
-            className="group inline-flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-full border border-neutral-200 bg-white/80 shadow-sm transition hover:border-neutral-950 hover:bg-neutral-950 sm:hidden"
+            className="group inline-flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-full border border-neutral-200 bg-white/80 shadow-sm transition hover:border-neutral-950 hover:bg-neutral-950 lg:hidden"
           >
             <span className="h-0.5 w-5 rounded-full bg-neutral-950 transition group-hover:bg-white" />
             <span className="h-0.5 w-4 rounded-full bg-neutral-950 transition group-hover:w-5 group-hover:bg-white" />
@@ -159,13 +159,14 @@ export default function Header() {
       <div
         id="mobile-menu"
         className={[
-          "fixed inset-0 z-[9999] sm:hidden",
+          "fixed inset-0 z-[9999] lg:hidden",
           "transition-opacity duration-300",
           open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",
         ].join(" ")}
         role="dialog"
         aria-modal="true"
         aria-hidden={!open}
+        inert={!open}
       >
         <button
           aria-label="Close menu backdrop"
@@ -202,7 +203,7 @@ export default function Header() {
               </div>
             </div>
             <button
-              aria-label="Close menu"
+              aria-label="メニューを閉じる"
               onClick={() => setOpen(false)}
               className="group inline-flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 bg-white transition hover:border-neutral-950 hover:bg-neutral-950 hover:text-white"
             >
@@ -292,7 +293,7 @@ export default function Header() {
             <span className="text-xs text-neutral-500">Official Accounts</span>
             <div className="flex items-center gap-3">
               <a
-                href="https://www.instagram.com/"
+                href="https://www.instagram.com/diego_pics_/"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
