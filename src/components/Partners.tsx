@@ -7,18 +7,18 @@ import Image from "next/image";
 type Partner = {
   name: string;
   logo: string;   // 画像パス（/public/partners/〜）
-  url: string;    // リンク先URL
+  url?: string;   // URLがある枠だけリンクにする
 };
 
-const DUMMY_PARTNERS: Partner[] = [
-  { name: "Company A", logo: "/partners/companyA.png", url: "https://example.com" },
-  { name: "Company B", logo: "/partners/companyB.png", url: "https://example.com" },
-  { name: "Company C", logo: "/partners/companyC.png", url: "https://example.com" },
-  { name: "Company D", logo: "/partners/companyD.png", url: "https://example.com" },
-  { name: "Company E", logo: "/partners/companyE.png", url: "https://example.com" },
-  { name: "Company F", logo: "/partners/companyF.png", url: "https://example.com" },
-  { name: "Company G", logo: "/partners/companyG.png", url: "https://example.com" },
-  { name: "Company H", logo: "/partners/companyH.png", url: "https://example.com" },
+const PARTNERS: Partner[] = [
+  { name: "シントウ株式会社", logo: "/partners/companyA.png", url: "https://example.com" },
+  { name: "クラブパートナー募集中", logo: "/partners/companyB.png" },
+  { name: "クラブパートナー募集中", logo: "/partners/companyC.png" },
+  { name: "クラブパートナー募集中", logo: "/partners/companyD.png" },
+  { name: "クラブパートナー募集中", logo: "/partners/companyE.png" },
+  { name: "クラブパートナー募集中", logo: "/partners/companyF.png" },
+  { name: "クラブパートナー募集中", logo: "/partners/companyG.png" },
+  { name: "クラブパートナー募集中", logo: "/partners/companyH.png" },
 ];
 
 export default function Partners() {
@@ -39,26 +39,25 @@ export default function Partners() {
 
         <Reveal>
           <ul className="grid grid-cols-2 items-center gap-3 sm:grid-cols-3 md:grid-cols-4">
-            {DUMMY_PARTNERS.map((p) => (
-              <li key={p.name} className="flex justify-center">
-                <a
-                  href={p.url}
+            {PARTNERS.map((p) => {
+              const url = p.url?.trim();
+              const logo = <Image src={p.logo} width={240} height={60} alt={p.name} className="h-10 w-auto object-contain" />;
+              const tileClass = "flex min-h-24 w-full items-center justify-center border border-neutral-200 bg-white p-5";
+              return (
+              <li key={p.logo} className="flex justify-center">
+                {url ? <a
+                  href={url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex min-h-24 w-full items-center justify-center border border-neutral-200 bg-white p-5 transition-colors hover:border-neutral-500"
+                  className={`${tileClass} transition-colors hover:border-neutral-500`}
                   aria-label={p.name}
                   title={p.name}
                 >
-                  <Image
-                    src={p.logo}
-                    width={240}
-                    height={60}
-                    alt={p.name}
-                    className="h-10 w-auto object-contain"
-                  />
-                </a>
+                  {logo}
+                </a> : <div className={tileClass}>{logo}</div>}
               </li>
-            ))}
+              );
+            })}
           </ul>
         </Reveal>
 
