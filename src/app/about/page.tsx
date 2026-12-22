@@ -18,7 +18,7 @@ export default function AboutPage() {
           <Image src="/emblem.PNG" alt="F.C.DIEGO" width={240} height={240} className="mx-auto h-auto w-40 object-contain md:w-full" />
         </section>
         <section className="grid gap-8 border-t border-neutral-200 py-10 sm:grid-cols-2">
-          <div><h2 className="text-lg font-semibold">活動日時</h2><p className="mt-3 text-sm leading-7">毎週土曜 9:00〜13:00</p></div>
+          <div><h2 className="text-lg font-semibold">活動日時</h2><p className="mt-3 text-sm leading-7">土曜：活動 9:00〜13:00<br />日曜：社会人リーグなどの試合</p></div>
           <div><h2 className="text-lg font-semibold">活動場所</h2><p className="mt-3 text-sm leading-7">今津運動公園、西南の杜湖畔公園、<br className="hidden sm:block" />九州大学多目的グラウンドなど</p></div>
         </section>
         <section aria-label="活動写真" className="grid grid-cols-2 gap-3 border-t border-neutral-200 pt-10 sm:grid-cols-3">

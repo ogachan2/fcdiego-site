@@ -1,3 +1,4 @@
+import { InstagramIcon } from "@/components/SocialIcons";
 // 例: src/app/teams/elan/page.tsx  （diego/oneheart/masters も同様）
 import Image from "next/image";
 import Reveal from "@/components/Reveal";
@@ -49,7 +50,7 @@ export default function TeamElanPage() {
           <h2 className="text-2xl font-bold mb-4">Links</h2>
           <p className="text-neutral-700">
             最新情報は <a className="text-blue-600 underline" href="/results">Results</a> や
-            <a className="text-blue-600 underline ml-1" href="https://www.instagram.com/diego_pics_" target="_blank">Instagram</a> へ。
+            <a className="ml-1 inline-flex items-center gap-2 underline underline-offset-4" href="https://www.instagram.com/diego_pics_/" target="_blank" rel="noopener noreferrer"><InstagramIcon size={20} />Instagram</a> へ。
           </p>
         </section>
       </Reveal>

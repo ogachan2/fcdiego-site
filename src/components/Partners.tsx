@@ -61,15 +61,6 @@ export default function Partners() {
           </ul>
         </Reveal>
 
-        <Reveal>
-          <p className="mt-6 text-sm leading-7 text-neutral-600">
-            クラブパートナーを募集しています。お問い合わせは{" "}
-            <a href="/contact" className="underline underline-offset-4 hover:text-neutral-700">
-              お問い合わせページ
-            </a>
-            からご連絡ください。
-          </p>
-        </Reveal>
       </div>
     </section>
   );
