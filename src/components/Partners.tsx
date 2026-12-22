@@ -29,22 +29,23 @@ export default function Partners() {
 
   return (
     <section className="bg-white">  {/* ← 背景を必ず白に */}
-      <div className="mx-auto w-full max-w-6xl px-4 py-16"> {/* 元の余白は内側へ */}
+      <div className="mx-auto w-full max-w-6xl border-t border-neutral-200 px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <Reveal>
-          <h2 className="mb-8 text-center text-xs font-semibold tracking-[0.25em] text-neutral-500">
+          <h2 className="display-heading text-3xl sm:text-4xl">
             CLUB PARTNERS
           </h2>
+          <p className="mt-2 mb-8 text-xs text-neutral-600">クラブパートナー</p>
         </Reveal>
 
         <Reveal>
-          <ul className="grid grid-cols-2 items-center gap-6 sm:grid-cols-3 md:grid-cols-4">
+          <ul className="grid grid-cols-2 items-center gap-3 sm:grid-cols-3 md:grid-cols-4">
             {DUMMY_PARTNERS.map((p) => (
               <li key={p.name} className="flex justify-center">
                 <a
                   href={p.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex w-full items-center justify-center rounded-xl border border-neutral-200 bg-white p-6 shadow-sm transition hover:shadow-md"  /* ← 透過をやめて純白に */
+                  className="group flex min-h-24 w-full items-center justify-center border border-neutral-200 bg-white p-5 transition-colors hover:border-neutral-500"
                   aria-label={p.name}
                   title={p.name}
                 >
@@ -53,7 +54,7 @@ export default function Partners() {
                     width={240}
                     height={60}
                     alt={p.name}
-                    className="h-10 w-auto object-contain opacity-80 transition group-hover:opacity-100"
+                    className="h-10 w-auto object-contain"
                   />
                 </a>
               </li>
@@ -62,10 +63,10 @@ export default function Partners() {
         </Reveal>
 
         <Reveal>
-          <p className="mt-8 text-center text-sm text-neutral-600">
-            現在クラブパートナーを募集しています。詳細は{" "}
+          <p className="mt-6 text-sm leading-7 text-neutral-600">
+            クラブパートナーを募集しています。お問い合わせは{" "}
             <a href="/contact" className="underline underline-offset-4 hover:text-neutral-700">
-              Contact
+              お問い合わせページ
             </a>
             からご連絡ください。
           </p>

@@ -21,7 +21,7 @@ export default function Footer() {
             height={36}
             className="object-contain"
           />
-          <span className="font-semibold tracking-wide text-lg">
+          <span className="club-heading text-lg">
             F.C.DIEGO
           </span>
         </div>

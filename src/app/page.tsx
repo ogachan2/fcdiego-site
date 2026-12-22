@@ -13,8 +13,11 @@ export default function HomePage() {
   return (
     <div>
       <HeroSlider />
-      <div className="border-y border-black bg-black px-4 py-3 text-center text-xs tracking-wide text-white sm:text-sm">
-        F.C.DIEGO · Kyushu University Football Circle Since 1993
+      <div className="bg-neutral-950 px-4 py-4 text-white">
+        <div className="display-heading mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-1 text-xl uppercase sm:text-2xl">
+          <span>Kyushu University Football Circle</span>
+          <span className="text-neutral-400">Since 1993</span>
+        </div>
       </div>
       <section aria-label="クラブ案内" className="mx-auto grid max-w-6xl gap-7 px-4 py-14 sm:px-6 lg:grid-cols-3 lg:px-8">
         {pages.map((page) => (

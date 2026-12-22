@@ -10,8 +10,8 @@ const anton = localFont({ src: "./fonts/Anton-Regular.ttf", variable: "--font-an
 const league = localFont({ src: "./fonts/LeagueGothic.ttf", variable: "--font-league", weight: "400", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "F.C. DIEGO",
-  description: "九州大学を中心に活動するサッカーサークル、F.C.DIEGO。クラブ紹介、カテゴリ紹介、戦績、メンバー募集のご案内。",
+  title: "F.C.DIEGO",
+  description: "九州大学を中心に活動するサッカーサークル、ディエゴ。クラブ紹介、カテゴリ紹介、戦績、メンバー募集のご案内。",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
