@@ -4,11 +4,11 @@ import { InstagramIcon } from "@/components/SocialIcons";
 
 const recruitment = [
   { key: "PLAYER", title: "プレイヤー募集", image: "/join/player1.JPEG",
-    text: "大学でもサッカーを続けたい人も、これから始めたい人も大歓迎です！他大学の学生や、2年生以上・大学院生も参加できます。",
-    detail: "まずは土曜の活動に来てみてください。一緒にサッカーをしましょう！スパイクを持って、運動できる服装でお越しください。" },
+    text: "大学でもサッカーを続けたい人も、これから始めたい人も大歓迎です！",
+    detail: "九州大学以外の学生も参加できます。新入生はもちろん、2年生以上や大学院生もお待ちしています！" },
   { key: "MANAGER", title: "マネージャー募集", image: "/join/manager2.JPEG",
-    text: "サッカーが好きな人、マネージャーをやってみたい人を募集しています！高校でマネージャーをしていた人も、大学で初めて挑戦する人も歓迎です。",
-    detail: "練習や試合のサポート、写真・動画の撮影、SNSの更新などをしています。プレイヤーと一緒に、ディエゴでのサークル生活を楽しみましょう！" },
+    text: "サッカーが好きな人、マネージャーをやってみたい人を募集しています！経験は問いません。",
+    detail: "練習や試合のサポート、写真・動画の撮影、SNSの更新などをしています。" },
 ];
 
 export default function JoinPage() {
@@ -32,7 +32,7 @@ export default function JoinPage() {
           ))}
         </div>
         <section className="mt-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <div><h2 className="text-xl font-semibold">活動への参加・見学</h2><p className="mt-3 text-sm leading-7">参加・見学を希望する方は、InstagramのDMでご連絡ください。ディエゴについて聞きたいことがある方も、お気軽にどうぞ！</p></div>
+          <div><h2 className="text-xl font-semibold">活動への参加・見学</h2><p className="mt-3 text-sm leading-7">参加・見学のご連絡や質問は、InstagramのDMへどうぞ！</p></div>
           <a href="https://www.instagram.com/diego_pics_/" target="_blank" rel="noreferrer"
             className="inline-flex w-fit items-center gap-5 bg-neutral-950 px-6 py-4 text-sm font-semibold text-white">
             <InstagramIcon size={20} />Instagram <span aria-hidden="true">↗</span>
