@@ -14,6 +14,12 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: __dirname,
   },
+  experimental: {
+    serverActions: {
+      bodySizeLimit: "4mb",
+    },
+  },
+  outputFileTracingRoot: __dirname,
 };
 
 export default nextConfig;

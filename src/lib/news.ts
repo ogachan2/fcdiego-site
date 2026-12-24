@@ -1,5 +1,7 @@
 import { getPrisma } from "@/lib/prisma";
 
+export { formatNewsDate } from "@/lib/news-date";
+
 export async function getPublishedNewsList() {
   const prisma = getPrisma();
 
@@ -33,13 +35,5 @@ export async function getAdminNewsById(id: number) {
 
   return prisma.news.findUnique({
     where: { id },
-  });
-}
-
-export function formatNewsDate(date: Date) {
-  return date.toLocaleDateString("ja-JP", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
   });
 }

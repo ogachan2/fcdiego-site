@@ -1,9 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
+import { validateNewsImage } from "@/lib/news-image-rules";
 
 const NEWS_IMAGE_BUCKET = "news-images";
-const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
-const ALLOWED_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 
 function getSupabaseAdminClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -41,13 +40,8 @@ export async function uploadNewsImage(file: File) {
     return null;
   }
 
-  if (!ALLOWED_IMAGE_TYPES.has(file.type)) {
-    throw new Error("画像は JPG / PNG / WebP のみアップロードできます。");
-  }
-
-  if (file.size > MAX_IMAGE_SIZE) {
-    throw new Error("画像サイズは5MB以下にしてください。");
-  }
+  const validationError = validateNewsImage(file);
+  if (validationError) throw new Error(validationError);
 
   const supabase = getSupabaseAdminClient();
   const extension = getFileExtension(file);

@@ -7,7 +7,8 @@
     "build": "next build --turbopack",
     "start": "next start",
     "lint": "eslint",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "test": "tsx --tsconfig tests/tsconfig.json --test tests/*.test.ts tests/*.test.tsx"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.0.0",
@@ -23,6 +24,8 @@
     "@eslint/eslintrc": "^3",
     "@prisma/client": "^7.0.0",
     "@tailwindcss/postcss": "^4",
+    "@testing-library/react": "^16.3.3",
+    "@types/jsdom": "^27.0.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
@@ -30,9 +33,11 @@
     "dotenv": "^17.2.3",
     "eslint": "^9",
     "eslint-config-next": "15.5.9",
+    "jsdom": "^27.4.0",
     "postcss": "^8.5.6",
     "prisma": "^7.0.0",
     "tailwindcss": "^4.1.17",
+    "tsx": "^4.23.16",
     "typescript": "^5"
   },
   "optionalDependencies": {

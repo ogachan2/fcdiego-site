@@ -41,7 +41,7 @@ export default async function NewsDetailPage({ params }: Props) {
 
         <header className="mt-8 border-b border-neutral-200 pb-8">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="rounded-full bg-neutral-950 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-white">
+            <span className="text-xs text-neutral-500">
               {getNewsCategoryLabel(news.category)}
             </span>
             <time className="text-sm text-neutral-500" dateTime={news.date.toISOString()}>
@@ -49,9 +49,9 @@ export default async function NewsDetailPage({ params }: Props) {
             </time>
           </div>
 
-          <h1 className="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-neutral-950 sm:text-4xl">
+          <h2 className="mt-5 text-2xl font-semibold leading-snug text-neutral-950 sm:text-3xl">
             {news.title}
-          </h1>
+          </h2>
         </header>
 
         <section className="py-9">
@@ -62,13 +62,14 @@ export default async function NewsDetailPage({ params }: Props) {
 
         {news.imageUrl ? (
           <figure className="border-t border-neutral-200 pt-8">
-            <div className="relative mx-auto aspect-[16/9] max-w-2xl overflow-hidden rounded-xl border border-neutral-200 bg-neutral-100 shadow-sm">
+            <div className="mx-auto max-w-2xl">
               <Image
                 src={news.imageUrl}
                 alt=""
-                fill
+                width={1200}
+                height={800}
                 sizes="(min-width: 768px) 672px, 100vw"
-                className="object-cover"
+                className="h-auto w-full"
               />
             </div>
           </figure>

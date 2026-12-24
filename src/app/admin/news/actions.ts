@@ -6,6 +6,7 @@ import { requireAdmin, signOutAdmin } from "@/lib/admin-auth";
 import { normalizeNewsCategory } from "@/lib/news-categories";
 import { uploadNewsImage } from "@/lib/news-images";
 import { getPrisma } from "@/lib/prisma";
+import { parseNewsDate } from "@/lib/news-date";
 
 function getRequiredString(formData: FormData, key: string) {
   const value = String(formData.get(key) || "").trim();
@@ -26,11 +27,7 @@ function getOptionalString(formData: FormData, key: string) {
 function getNewsDate(formData: FormData) {
   const value = String(formData.get("date") || "").trim();
 
-  if (!value) {
-    return new Date();
-  }
-
-  return new Date(`${value}T00:00:00.000+09:00`);
+  return parseNewsDate(value);
 }
 
 function getPublishStatus(formData: FormData) {

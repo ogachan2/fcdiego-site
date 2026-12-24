@@ -10,8 +10,9 @@ const navItems = [
   { href: "/", label: "HOME", sub: "ホーム" },
   { href: "/about", label: "ABOUT", sub: "クラブ紹介" },
   { href: "/teams", label: "TEAMS", sub: "カテゴリ紹介" },
+  { href: "/news", label: "NEWS", sub: "お知らせ" },
   { href: "/results", label: "RESULTS", sub: "過去の戦績" },
-  { href: "/join", label: "JOIN", sub: "新歓情報" },
+  { href: "/join", label: "JOIN", sub: "メンバー募集" },
   { href: "/contact", label: "CONTACT", sub: "お問い合わせ" },
 ] as const;
 
@@ -43,8 +44,8 @@ export default function Header() {
     <>
       <header
         className={[
-          "sticky top-0 z-50 border-b border-black/5 bg-white/80 backdrop-blur transition-all duration-300",
-          scrolled ? "shadow-sm" : "shadow-none",
+          "sticky top-0 z-50 border-b border-neutral-200 bg-white transition-all duration-300",
+          "shadow-none",
         ].join(" ")}
       >
         <div
@@ -56,21 +57,21 @@ export default function Header() {
           <Link
             href="/"
             className={[
-              "group flex items-center gap-2 font-extrabold tracking-tight transition-all duration-300",
+              "club-heading group flex items-center gap-2.5 transition-all duration-300",
               scrolled ? "text-lg" : "text-2xl",
             ].join(" ")}
           >
             <Image
               src="/emblem.PNG"
-              alt="F.C. DIEGO emblem"
+              alt="F.C.DIEGO emblem"
               width={40}
               height={40}
               className="object-contain transition duration-300 group-hover:scale-105"
             />
-            <span>F.C. DIEGO</span>
+            <span>F.C.DIEGO</span>
           </Link>
 
-          <nav className="relative hidden items-center rounded-full border border-neutral-200 bg-white/75 px-2 py-1.5 shadow-sm ring-1 ring-white/70 backdrop-blur sm:flex">
+          <nav className="relative hidden h-full items-center gap-1 lg:flex">
             {navItems.map((item) => {
               const active =
                 item.href === "/"
@@ -82,24 +83,23 @@ export default function Header() {
                   key={item.href}
                   href={item.href}
                   className={[
-                    "group relative flex min-w-20 flex-col items-center justify-center overflow-hidden rounded-full px-3 py-2 text-xs",
-                    "transition duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950",
+                    "group relative flex h-full min-w-[74px] flex-col items-center justify-center px-2 py-2 text-xs",
+                    "transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950",
                     active ? "text-neutral-950" : "text-neutral-600",
                   ].join(" ")}
                 >
                   <span
                     className={[
-                      "absolute inset-0 rounded-full bg-neutral-950 transition duration-300",
+                      "absolute inset-x-2 bottom-0 h-0.5 bg-neutral-950 transition-opacity duration-200",
                       active
                         ? "scale-100 opacity-100"
                         : "scale-90 opacity-0 group-hover:scale-100 group-hover:opacity-100",
                     ].join(" ")}
                   />
-                  <span className="absolute inset-x-3 top-1 h-px bg-gradient-to-r from-transparent via-white/75 to-transparent opacity-0 transition duration-300 group-hover:opacity-100" />
                   <span
                     className={[
-                      "relative z-10 text-[13px] font-semibold tracking-wide transition duration-300",
-                      active ? "text-white" : "group-hover:text-white",
+                      "display-heading relative z-10 text-[25px] transition-colors duration-200",
+                      active ? "text-neutral-950" : "group-hover:text-neutral-950",
                     ].join(" ")}
                   >
                     {item.label}
@@ -108,8 +108,8 @@ export default function Header() {
                     className={[
                       "relative z-10 mt-0.5 text-[10px] leading-none transition duration-300",
                       active
-                        ? "text-white/70"
-                        : "text-neutral-500 group-hover:text-white/70",
+                        ? "text-neutral-600"
+                        : "text-neutral-500 group-hover:text-neutral-700",
                     ].join(" ")}
                   >
                     {item.sub}
@@ -120,11 +120,11 @@ export default function Header() {
 
             <div className="ml-3 flex items-center gap-2 border-l border-neutral-200 pl-3">
               <a
-                href="https://www.instagram.com/"
+                href="https://www.instagram.com/diego_pics_/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Open Instagram"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-neutral-300 bg-white text-neutral-800 transition duration-300 hover:-translate-y-0.5 hover:border-neutral-950 hover:bg-neutral-950 hover:text-white"
+                className="inline-flex h-9 w-9 items-center justify-center text-neutral-800 transition-opacity hover:opacity-50"
               >
                 <InstagramIcon size={16} />
               </a>
@@ -134,7 +134,7 @@ export default function Header() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Open note"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-neutral-300 bg-white text-neutral-800 transition duration-300 hover:-translate-y-0.5 hover:border-neutral-950 hover:bg-neutral-950 hover:text-white"
+                className="inline-flex h-9 w-9 items-center justify-center text-neutral-800 transition-opacity hover:opacity-50"
               >
                 <NoteIcon size={28} />
               </a>
@@ -143,15 +143,15 @@ export default function Header() {
 
           <button
             type="button"
-            aria-label="Open menu"
+            aria-label="メニューを開く"
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen(true)}
-            className="group inline-flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-full border border-neutral-200 bg-white/80 shadow-sm transition hover:border-neutral-950 hover:bg-neutral-950 sm:hidden"
+            className="inline-flex h-11 w-11 flex-col items-center justify-center gap-1.5 lg:hidden"
           >
-            <span className="h-0.5 w-5 rounded-full bg-neutral-950 transition group-hover:bg-white" />
-            <span className="h-0.5 w-4 rounded-full bg-neutral-950 transition group-hover:w-5 group-hover:bg-white" />
-            <span className="h-0.5 w-5 rounded-full bg-neutral-950 transition group-hover:bg-white" />
+            <span className="h-px w-6 bg-neutral-950" />
+            <span className="h-px w-6 bg-neutral-950" />
+            <span className="h-px w-6 bg-neutral-950" />
           </button>
         </div>
       </header>
@@ -159,13 +159,15 @@ export default function Header() {
       <div
         id="mobile-menu"
         className={[
-          "fixed inset-0 z-[9999] sm:hidden",
+          "fixed inset-0 z-[9999] lg:hidden",
           "transition-opacity duration-300",
           open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",
         ].join(" ")}
         role="dialog"
+        aria-label="メニュー"
         aria-modal="true"
         aria-hidden={!open}
+        inert={!open}
       >
         <button
           aria-label="Close menu backdrop"
@@ -176,24 +178,24 @@ export default function Header() {
         <aside
           className={[
             "absolute right-0 top-0 flex h-full w-80 max-w-[86%] flex-col overflow-hidden",
-            "border-l border-white/40 bg-white/92 shadow-2xl backdrop-blur-xl",
+            "border-l border-neutral-200 bg-white",
             "transform transition-transform duration-300 ease-out",
             open ? "translate-x-0" : "translate-x-full",
           ].join(" ")}
         >
           <div className="relative border-b border-neutral-200 px-5 py-5">
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-neutral-950 via-neutral-500 to-neutral-200" />
+            <div className="hidden" />
             <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Image
                 src="/emblem.PNG"
-                alt="F.C. DIEGO emblem"
+                alt="F.C.DIEGO emblem"
                 width={28}
                 height={28}
                 className="rounded-full object-contain"
               />
               <div>
-                <span className="block text-sm font-bold tracking-wide">
+                <span className="display-heading block text-3xl">
                   F.C.DIEGO
                 </span>
                 <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-[0.24em] text-neutral-500">
@@ -202,9 +204,9 @@ export default function Header() {
               </div>
             </div>
             <button
-              aria-label="Close menu"
+              aria-label="メニューを閉じる"
               onClick={() => setOpen(false)}
-              className="group inline-flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 bg-white transition hover:border-neutral-950 hover:bg-neutral-950 hover:text-white"
+              className="inline-flex h-10 w-10 items-center justify-center transition-opacity hover:opacity-50"
             >
               <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
                 <path
@@ -219,8 +221,8 @@ export default function Header() {
             </div>
           </div>
 
-          <nav className="flex-1 overflow-y-auto px-4 py-5">
-            <ul className="space-y-2 text-base">
+          <nav className="min-h-0 flex-1 overflow-y-auto px-6 py-2">
+            <ul className="text-base">
               {navItems.map((item, index) => (
                 <li
                   key={item.href}
@@ -238,17 +240,17 @@ export default function Header() {
                     href={item.href}
                     onClick={() => setOpen(false)}
                     className={[
-                      "group relative block overflow-hidden rounded-2xl border px-4 py-3.5 shadow-sm transition duration-300",
-                      "hover:-translate-y-0.5 hover:border-neutral-950 hover:shadow-md",
+                      "group relative block border-b border-neutral-200 py-4 transition-colors duration-200",
+                      "hover:text-neutral-950",
                       pathname === item.href ||
                       (item.href !== "/" && pathname.startsWith(item.href))
-                        ? "border-neutral-950 bg-neutral-950 text-white"
-                        : "border-neutral-200 bg-white text-neutral-950",
+                        ? "text-neutral-950"
+                        : "text-neutral-500",
                     ].join(" ")}
                   >
                     <span className="relative z-10 flex items-center justify-between gap-4">
                       <span>
-                        <span className="block text-sm font-bold tracking-wide">
+                        <span className="display-heading block text-3xl">
                           {item.label}
                         </span>
                         <span
@@ -256,7 +258,7 @@ export default function Header() {
                             "mt-1 block text-[11px] leading-none",
                             pathname === item.href ||
                             (item.href !== "/" && pathname.startsWith(item.href))
-                              ? "text-white/65"
+                              ? "text-neutral-600"
                               : "text-neutral-500",
                           ].join(" ")}
                         >
@@ -265,11 +267,11 @@ export default function Header() {
                       </span>
                       <span
                         className={[
-                          "flex h-7 w-7 items-center justify-center rounded-full border text-xs transition duration-300 group-hover:translate-x-0.5",
+                          "text-lg transition-opacity duration-200",
                           pathname === item.href ||
                           (item.href !== "/" && pathname.startsWith(item.href))
-                            ? "border-white/25 bg-white/10 text-white"
-                            : "border-neutral-200 bg-neutral-50 text-neutral-500 group-hover:border-neutral-950 group-hover:bg-neutral-950 group-hover:text-white",
+                            ? "opacity-100"
+                            : "opacity-0 group-hover:opacity-100",
                         ].join(" ")}
                       >
                         →
@@ -283,21 +285,21 @@ export default function Header() {
 
           <div
             className={[
-              "flex items-center justify-between border-t border-neutral-200 bg-neutral-50/80 px-5 py-4",
+              "flex shrink-0 items-center justify-between border-t border-neutral-200 px-6 py-4",
               "transition-all duration-400 ease-out",
               open ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0",
             ].join(" ")}
             style={{ transitionDelay: open ? "0.42s" : "0s" }}
           >
-            <span className="text-xs text-neutral-500">Official Accounts</span>
+            <span className="display-heading text-2xl">SOCIAL</span>
             <div className="flex items-center gap-3">
               <a
-                href="https://www.instagram.com/"
+                href="https://www.instagram.com/diego_pics_/"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
                 aria-label="Open Instagram"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-neutral-300 bg-white transition hover:-translate-y-0.5 hover:border-neutral-950 hover:bg-neutral-950 hover:text-white"
+                className="inline-flex h-9 w-9 items-center justify-center transition-opacity hover:opacity-50"
               >
                 <InstagramIcon size={16} />
               </a>
@@ -308,7 +310,7 @@ export default function Header() {
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
                 aria-label="Open note"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-neutral-300 bg-white transition hover:-translate-y-0.5 hover:border-neutral-950 hover:bg-neutral-950 hover:text-white"
+                className="inline-flex h-9 w-9 items-center justify-center transition-opacity hover:opacity-50"
               >
                 <NoteIcon size={30} />
               </a>

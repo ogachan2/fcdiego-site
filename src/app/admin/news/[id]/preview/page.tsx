@@ -38,7 +38,7 @@ export default async function AdminNewsPreviewPage({ params }: Props) {
           </span>
           <Link
             href={`/admin/news/${news.id}/edit`}
-            className="inline-flex items-center justify-center rounded-lg border border-amber-300 bg-white px-3 py-2 text-sm font-semibold text-amber-900 transition hover:border-amber-500"
+            className="inline-flex items-center justify-center border border-amber-300 bg-white px-3 py-2 text-sm font-semibold text-amber-900 transition hover:border-amber-500"
           >
             編集に戻る
           </Link>
@@ -52,11 +52,11 @@ export default async function AdminNewsPreviewPage({ params }: Props) {
               href="/admin/news"
               className="inline-flex items-center gap-2 text-sm font-semibold text-white/70 transition hover:text-white"
             >
-              ← News管理へ戻る
+              ← お知らせ管理へ戻る
             </Link>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <span className="rounded-full bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-950">
+              <span className="bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-950">
                 {getNewsCategoryLabel(news.category)}
               </span>
               <time className="text-sm text-white/60" dateTime={news.date.toISOString()}>
@@ -78,7 +78,7 @@ export default async function AdminNewsPreviewPage({ params }: Props) {
 
         {news.imageUrl ? (
           <div className="mx-auto max-w-3xl px-4 pb-12 sm:px-6 sm:pb-16 lg:px-8">
-            <div className="relative mx-auto aspect-[16/9] max-w-2xl overflow-hidden rounded-xl border border-neutral-200 bg-neutral-100 shadow-sm">
+            <div className="relative mx-auto aspect-[16/9] max-w-2xl overflow-hidden border border-neutral-200 bg-neutral-100">
               <Image
                 src={news.imageUrl}
                 alt=""
