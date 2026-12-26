@@ -5,10 +5,10 @@ import { InstagramIcon } from "@/components/SocialIcons";
 const recruitment = [
   { key: "PLAYER", title: "プレイヤー募集", image: "/join/player1.JPEG",
     text: "大学でもサッカーを続けたい人も、これから始めたい人も大歓迎です！",
-    detail: "九州大学以外の学生も参加できます。新入生はもちろん、2年生以上や大学院生もお待ちしています！" },
+    detail: "九州大学以外の学生も参加できます。2年生以上や大学院生も歓迎です！" },
   { key: "MANAGER", title: "マネージャー募集", image: "/join/manager2.JPEG",
-    text: "サッカーが好きな人、マネージャーをやってみたい人を募集しています！経験は問いません。",
-    detail: "練習や試合のサポート、写真・動画の撮影、SNSの更新などをしています。" },
+    text: "サッカーに詳しくなくても大丈夫です！",
+    detail: "写真や動画の撮影、練習や試合のサポートなどをしています。" },
 ];
 
 export default function JoinPage() {

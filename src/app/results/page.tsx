@@ -1,144 +1,107 @@
-// src/app/results/page.tsx
 "use client";
 
-import Reveal from "@/components/Reveal";
+import { useState } from "react";
 import PageHero from "@/components/PageHero";
+import { TEAM_NAMES } from "@/data/club-teams";
+import { results } from "@/data/results";
 
-
-type YearBlock = {
-  year: number;
-  items: string[];
-};
-
-const results: YearBlock[] = [
+const summaries = [
   {
-    year: 2025,
-    items: [
-      // ↓スクショから読めた範囲を初期投入。数値は要確認。
-      "全国大学同好会サッカー選手権大会 九州予選 準優勝（ELAN）",
-      "全国大学同好会サッカー選手権大会 全国大会 10位（ELAN）", // TODO: 要確認
+    competition: "全国国公立大学同好会サッカー選手権大会",
+    team: TEAM_NAMES.elan,
+    records: [{ years: "2026年度", achievements: [{ stage: "", placing: "優勝" }] }],
+  },
+  {
+    competition: "全国大学同好会サッカー選手権大会",
+    team: TEAM_NAMES.elan,
+    records: [
+      { years: "2025年度", achievements: [{ stage: "九州予選", placing: "準優勝" }, { stage: "全国大会", placing: "10位" }] },
+      { years: "2018・2019年度", achievements: [{ stage: "全国大会", placing: "2年連続準優勝" }] },
     ],
   },
   {
-    year: 2024,
-    items: [
-      // ↓スクショから読めた範囲を初期投入。数値は要確認。
-      "全国大学同好会サッカー選手権大会 九州予選 準優勝（ELAN）", // TODO: 要確認
-      "全国大学同好会サッカー選手権大会 全国大会 11位（ELAN）",   // TODO: 要確認
-      // 例：あなたの追記例
-      // "福岡地区社会人リーグ 優勝（MASTERS）",
-      // "アットホームチャンピオンシップ 九州 優勝（ELAN）",
-    ],
+    competition: "ロイスタ春季リーグ",
+    team: TEAM_NAMES.elan,
+    records: [{ years: "2019〜2023年度", achievements: [{ stage: "", placing: "5連覇" }] }],
   },
   {
-    year: 2023,
-    items: [
-      "ロイスタ春季リーグ 優勝（ELAN）",
-      "全国大学同好会サッカー選手権大会 九州予選 3位（ELAN）",     // TODO: 要確認
-      "全国大学同好会サッカー選手権大会 全国大会 ベスト8（ELAN）",  // TODO: 要確認
-      "福岡市長杯 準優勝（ELAN）",                                   // TODO: 要確認
-    ],
+    competition: "福岡県社会人サッカーリーグ1部",
+    team: TEAM_NAMES.elan,
+    records: [{ years: "2021年度", achievements: [{ stage: "順位決定トーナメント", placing: "準優勝" }] }],
   },
   {
-    year: 2022,
-    items: [
-      "ロイスタ春季リーグ 優勝（ELAN）",
-      "全国大学同好会サッカー選手権大会 九州予選 優勝（ELAN）",     // TODO: 要確認
-      "全国大学同好会サッカー選手権大会 全国大会 9位（ELAN）",       // TODO: 要確認
-    ],
-  },
-  {
-    year: 2021,
-    items: [
-      "ロイスタ春季リーグ 優勝（ELAN）",                    // 5連覇の一部。年ごとに分けて記載OK
-      "福岡県社会人サッカーリーグ1部 順位決定トーナメント 準優勝（ELAN）",
-      "福岡県知事杯 ベスト4（ELAN）",                               // TODO: 要確認
-      "福岡市長杯 ベスト4（MASTERS）",                               // TODO: 要確認
-      "全国大学同好会サッカー選手権大会 九州予選 3位（ELAN）",       // TODO: 要確認
-      "全国大学同好会サッカー選手権大会 全国大会 5位（ELAN）",       // TODO: 要確認
-    ],
-  },
-  {
-    year: 2020,
-    items: [
-      "ロイスタ春季リーグ 優勝（ELAN）",
-    ],
-  },
-  {
-    year: 2019,
-    items: [
-      "ロイスタ春季リーグ 優勝（ELAN）",
-      "福岡市社会人リーグ1部 優勝（MASTERS）",
-      "全国大学同好会サッカー選手権大会 九州予選 優勝（ELAN）",     // TODO: 要確認
-      "全国大学同好会サッカー選手権大会 全国大会 準優勝（ELAN）",   // TODO: 要確認
-    ],
-  },
-  {
-    year: 2018,
-    items: [
-      "全国大学同好会サッカー選手権大会 九州予選 準優勝（ELAN）",   // TODO: 要確認
-      "全国大学同好会サッカー選手権大会 全国大会 準優勝（ELAN）",   // TODO: 要確認
-    ],
+    competition: "福岡市社会人リーグ1部",
+    team: TEAM_NAMES.masters,
+    records: [{ years: "2019年度", achievements: [{ stage: "", placing: "優勝" }] }],
   },
 ];
 
-// ====== UI ======
 export default function ResultsPage() {
+  const [selectedYear, setSelectedYear] = useState<number | null>(results[0].year);
+  const visibleResults = selectedYear === null ? results : results.filter(({ year }) => year === selectedYear);
+
   return (
     <>
-    <PageHero page="results" />
-    <div className="max-w-5xl mx-auto px-4 py-16 space-y-14">
-
-
-      {/* 目次（年ジャンプ） */}
-      <Reveal>
-        <nav className="flex flex-wrap gap-3 justify-center">
-          {results
-            .filter(y => y.items.length > 0)
-            .map(({ year }) => (
-              <a
-                key={year}
-                href={`#y${year}`}
-                className="rounded-full border px-3 py-1 text-sm text-neutral-700 hover:bg-neutral-50"
-              >
-                {year}
-              </a>
-            ))}
-        </nav>
-      </Reveal>
-
-      {/* 本文 */}
-      <section className="space-y-12">
-        {results.map(({ year, items }) => (
-          <Reveal key={year}>
-            <div id={`y${year}`} className="scroll-mt-24">
-              <h2 className="text-2xl sm:text-3xl font-bold mb-4">{year}年度</h2>
-              {items.length === 0 ? (
-                <p className="text-neutral-500">（この年の実績は編集中です）</p>
-              ) : (
-                <ul className="list-disc pl-6 space-y-2 text-neutral-800">
-                  {items.map((t, i) => (
-                    <li key={i}>{t}</li>
+      <PageHero page="results" />
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <section aria-labelledby="results-highlights" className="border-b border-neutral-200 pb-12">
+          <h2 id="results-highlights" className="text-2xl font-semibold sm:text-3xl">主な戦績</h2>
+          <div className="mt-6 max-w-3xl space-y-6 text-sm leading-7 sm:text-base sm:leading-8">
+            {summaries.map(({ competition, team, records }) => (
+              <section key={competition}>
+                <h3 className="font-semibold">{competition}{" "}<span className="text-sm font-normal text-neutral-600">（{team}）</span></h3>
+                <ul className="mt-1">
+                  {records.map(({ years, achievements }) => (
+                    <li key={years}>
+                      {years}：
+                      {achievements.map(({ stage, placing }, index) => (
+                        <span key={stage}>
+                          {index > 0 && "・"}{stage}<span className="font-semibold">{placing}</span>
+                        </span>
+                      ))}
+                    </li>
                   ))}
                 </ul>
-              )}
-            </div>
-          </Reveal>
-        ))}
-      </section>
+              </section>
+            ))}
+          </div>
+        </section>
 
-      {/* 編集メモ */}
-      {/* <Reveal>
-        <aside className="mt-8 rounded-xl border bg-neutral-50 p-4 text-sm text-neutral-600">
-          <p className="mb-1 font-semibold">編集メモ</p>
-          <ul className="list-disc pl-5 space-y-1">
-            <li>本文の文言は <code>results</code> 配列を直接編集してください。</li>
-            <li>大会名の表記ゆれ（例：九州予選 / 九州大会予選）や順位は、元データに合わせて調整を。</li>
-            <li>必要なら年度を追加（例：<code>{`{ year: 2025, items: [] }`}</code>）。</li>
-          </ul>
-        </aside>
-      </Reveal> */}
-    </div>
-   </>
+        <section aria-labelledby="results-by-year" className="pt-10">
+        <h2 id="results-by-year" className="mb-3 text-lg font-semibold">年度別の戦績</h2>
+        <nav aria-label="戦績を年度で絞り込み" className="mb-6 flex flex-wrap gap-x-5 gap-y-1 border-b border-neutral-300 sm:gap-x-7">
+          {[null, ...results.map(({ year }) => year)].map((year) => (
+            <button
+              key={year ?? "all"}
+              type="button"
+              aria-label={year === null ? "すべての年度" : year + "年度"}
+              aria-pressed={selectedYear === year}
+              onClick={() => setSelectedYear(year)}
+              className={"border-b-2 py-2 text-sm " + (selectedYear === year ? "border-neutral-950 font-semibold" : "border-transparent hover:border-neutral-950")}
+            >
+              {year ?? "すべて"}
+            </button>
+          ))}
+        </nav>
+        <section aria-label="戦績一覧" aria-live="polite" className="space-y-8">
+          {visibleResults.map(({ year, items }) => (
+            <section key={year} aria-labelledby={"y" + year}>
+              <h3 id={"y" + year} className="mb-2 text-base font-semibold sm:text-lg">{year}年度</h3>
+              <ul className="divide-y divide-neutral-200 border-y border-neutral-300 text-sm leading-7 sm:text-base sm:leading-8">
+                {items.map(({ competition, stage, placing, team }) => (
+                  <li key={[competition, stage, team].join("-")} className="py-3">
+                    <span>{competition}</span>
+                    {" "}
+                    {stage}<span className="font-semibold">{placing}</span>
+                    {" "}<span>（{TEAM_NAMES[team]}）</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </section>
+        </section>
+      </div>
+    </>
   );
 }

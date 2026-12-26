@@ -11,9 +11,9 @@ export default function AboutPage() {
         <section className="grid items-center gap-8 pb-12 md:grid-cols-[1fr_240px] md:gap-16">
           <div>
             <h2 className="club-heading text-3xl sm:text-4xl">F.C.DIEGO</h2>
-            <p className="mt-5 text-2xl font-semibold tracking-wide sm:text-3xl">楽しく・強く</p>
-            <p className="mt-6 text-sm leading-7 sm:text-base sm:leading-8">ディエゴは、九州大学の学生を中心に約150人が所属するサッカーサークルです！<br />毎週土曜の9時から13時まで、福岡市内のグラウンドで活動しています。</p>
+            <p className="mt-6 text-sm leading-7 sm:text-base sm:leading-8">F.C.DIEGOは、九州大学の学生を中心に約150人が所属するサッカーサークルです！<br />「楽しく・強く」をモットーに、毎週土曜の9時から13時まで、福岡市内のグラウンドで活動しています。</p>
             <p className="mt-4 text-sm leading-7 sm:text-base sm:leading-8">福岡大学、西南学院大学、福岡女子大学、専門学校などの学生も所属しています！</p>
+            <p className="mt-4 text-sm leading-7 sm:text-base sm:leading-8">土曜の活動は紅白戦が中心です。合宿や学年戦などのイベントもあります！</p>
           </div>
           <Image src="/emblem.PNG" alt="F.C.DIEGO" width={240} height={240} className="mx-auto h-auto w-40 object-contain md:w-full" />
         </section>
