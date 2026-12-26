@@ -57,7 +57,7 @@ export default function ResultsPage() {
                       {years}：
                       {achievements.map(({ stage, placing }, index) => (
                         <span key={stage}>
-                          {index > 0 && "・"}{stage}{stage && " "}<span className="font-semibold">{placing}</span>
+                          {index > 0 && "・"}<span className="inline-block whitespace-nowrap sm:inline sm:whitespace-normal">{stage}{stage && " "}<span className="font-semibold">{placing}</span></span>
                         </span>
                       ))}
                     </li>
@@ -93,8 +93,8 @@ export default function ResultsPage() {
                   <li key={[competition, stage, team].join("-")} className="py-3">
                     <p className="display-heading mb-1 text-base text-neutral-600">{TEAM_NAMES[team]}</p>
                     <span>{competition}</span>
-                    {stage && " "}
-                    {stage}{" "}<span className="font-semibold">{placing}</span>
+                    {" "}
+                    <span className="inline-block whitespace-nowrap sm:inline sm:whitespace-normal">{stage}{stage && " "}<span className="font-semibold">{placing}</span></span>
                   </li>
                 ))}
               </ul>
