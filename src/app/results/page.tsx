@@ -49,14 +49,15 @@ export default function ResultsPage() {
           <div className="mt-6 max-w-3xl space-y-6 text-sm leading-7 sm:text-base sm:leading-8">
             {summaries.map(({ competition, team, records }) => (
               <section key={competition}>
-                <h3 className="font-semibold">{competition}{" "}<span className="text-sm font-normal text-neutral-600">（{team}）</span></h3>
+                <p className="display-heading mb-1 text-base text-neutral-600">{team}</p>
+                <h3 className="text-base font-semibold sm:text-lg">{competition}</h3>
                 <ul className="mt-1">
                   {records.map(({ years, achievements }) => (
                     <li key={years}>
                       {years}：
                       {achievements.map(({ stage, placing }, index) => (
                         <span key={stage}>
-                          {index > 0 && "・"}{stage}<span className="font-semibold">{placing}</span>
+                          {index > 0 && "・"}{stage}{stage && " "}<span className="font-semibold">{placing}</span>
                         </span>
                       ))}
                     </li>
@@ -90,10 +91,10 @@ export default function ResultsPage() {
               <ul className="divide-y divide-neutral-200 border-y border-neutral-300 text-sm leading-7 sm:text-base sm:leading-8">
                 {items.map(({ competition, stage, placing, team }) => (
                   <li key={[competition, stage, team].join("-")} className="py-3">
+                    <p className="display-heading mb-1 text-base text-neutral-600">{TEAM_NAMES[team]}</p>
                     <span>{competition}</span>
-                    {" "}
-                    {stage}<span className="font-semibold">{placing}</span>
-                    {" "}<span>（{TEAM_NAMES[team]}）</span>
+                    {stage && " "}
+                    {stage}{" "}<span className="font-semibold">{placing}</span>
                   </li>
                 ))}
               </ul>
