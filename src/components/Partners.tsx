@@ -41,8 +41,11 @@ export default function Partners() {
           <ul className="grid grid-cols-2 items-center gap-3 sm:grid-cols-3 md:grid-cols-4">
             {PARTNERS.map((p) => {
               const url = p.url?.trim();
-              const logo = <Image src={p.logo} width={240} height={60} alt={p.name} className="h-10 w-auto object-contain" />;
-              const tileClass = "flex min-h-24 w-full items-center justify-center border border-neutral-200 bg-white p-5";
+              const recruiting = p.name === "クラブパートナー募集中";
+              const logo = recruiting
+                ? <span className="text-center text-xs font-semibold leading-relaxed text-neutral-600 sm:text-sm"><span className="block whitespace-nowrap">クラブパートナー</span><span className="block">募集中</span></span>
+                : <Image src={p.logo} width={240} height={60} alt={p.name} className="h-10 w-auto object-contain" />;
+              const tileClass = "flex min-h-24 w-full items-center justify-center border border-neutral-200 bg-white " + (recruiting ? "p-3 sm:p-5" : "p-5");
               return (
               <li key={p.logo} className="flex justify-center">
                 {url ? <a

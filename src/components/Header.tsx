@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { InstagramIcon, NoteIcon } from "@/components/SocialIcons";
 
 const navItems = [
@@ -18,6 +18,8 @@ const navItems = [
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -32,10 +34,64 @@ export default function Header() {
 
   useEffect(() => {
     if (!open) return;
+    const menu = menuRef.current;
+    if (!menu) return;
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    if (desktop.matches) {
+      setOpen(false);
+      return;
+    }
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const background = Array.from(document.body.children)
+      .filter((element): element is HTMLElement => element instanceof HTMLElement && !element.contains(menu) && !["SCRIPT", "STYLE", "LINK"].includes(element.tagName))
+      .map((element) => ({ element, inert: element.inert }));
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    background.forEach(({ element }) => { element.inert = true; });
+    closeButtonRef.current?.focus({ preventScroll: true });
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setOpen(false);
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const controls = Array.from(menu.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex="0"]'))
+        .filter((element) => element.tabIndex >= 0 && element.getClientRects().length > 0);
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (!first || !last) return;
+      if (!menu.contains(document.activeElement) || (event.shiftKey && document.activeElement === first)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    const onFocusIn = (event: FocusEvent) => {
+      if (event.target instanceof Node && !menu.contains(event.target)) {
+        closeButtonRef.current?.focus({ preventScroll: true });
+      }
+    };
+    const onBreakpointChange = (event: MediaQueryListEvent) => {
+      if (event.matches) setOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("focusin", onFocusIn);
+    desktop.addEventListener("change", onBreakpointChange);
+
     return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("focusin", onFocusIn);
+      desktop.removeEventListener("change", onBreakpointChange);
+      background.forEach(({ element, inert }) => { element.inert = inert; });
       document.body.style.overflow = prev;
+      if (previousFocus?.isConnected) {
+        const target = previousFocus.getClientRects().length > 0 ? previousFocus : document.querySelector<HTMLElement>("header a");
+        target?.focus({ preventScroll: true });
+      }
     };
   }, [open]);
 
@@ -156,6 +212,7 @@ export default function Header() {
       </header>
 
       <div
+        ref={menuRef}
         id="mobile-menu"
         className={[
           "fixed inset-0 z-[9999] lg:hidden",
@@ -170,6 +227,7 @@ export default function Header() {
       >
         <button
           aria-label="Close menu backdrop"
+          tabIndex={-1}
           onClick={() => setOpen(false)}
           className="absolute inset-0 bg-black/45 backdrop-blur-[2px]"
         />
@@ -203,6 +261,7 @@ export default function Header() {
               </div>
             </div>
             <button
+              ref={closeButtonRef}
               aria-label="メニューを閉じる"
               onClick={() => setOpen(false)}
               className="inline-flex h-10 w-10 items-center justify-center transition-opacity hover:opacity-50"

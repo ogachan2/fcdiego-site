@@ -5,7 +5,7 @@ import SocialLinks from "@/components/SocialLinks";
 
 const pages = [
   { href: "/about", title: "ABOUT", label: "クラブ紹介", image: "/top/top1.JPEG" },
-  { href: "/teams", title: "TEAMS", label: "カテゴリ紹介", image: "/top/top2.JPEG" },
+  { href: "/teams", title: "TEAMS", label: "カテゴリ紹介", image: "/join/player2.JPEG" },
   { href: "/results", title: "RESULTS", label: "戦績", image: "/top/top3.JPEG" },
 ];
 

@@ -4,15 +4,13 @@ import "./globals.css";
 import Header from "../components/Header"; // ← 追加
 import Partners from "@/components/Partners";
 import Footer from "@/components/Footer";
+import { createSiteMetadata } from "@/lib/site-metadata";
 
 
 const anton = localFont({ src: "./fonts/Anton-Regular.ttf", variable: "--font-anton", weight: "400", display: "swap" });
 const league = localFont({ src: "./fonts/LeagueGothic.ttf", variable: "--font-league", weight: "400", display: "swap" });
 
-export const metadata: Metadata = {
-  title: "F.C.DIEGO",
-  description: "九州大学を中心に活動するサッカーサークル、ディエゴ。クラブ紹介、カテゴリ紹介、戦績、メンバー募集のご案内。",
-};
+export const metadata: Metadata = createSiteMetadata();
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
