@@ -256,7 +256,7 @@ export default function Header() {
                   F.C.DIEGO
                 </span>
                 <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-[0.24em] text-neutral-500">
-                  Menu
+                  メニュー
                 </span>
               </div>
             </div>

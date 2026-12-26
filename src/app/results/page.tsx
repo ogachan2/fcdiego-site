@@ -50,7 +50,7 @@ export default function ResultsPage() {
             {summaries.map(({ competition, team, records }) => (
               <section key={competition}>
                 <p className="display-heading mb-1 text-base text-neutral-600">{team}</p>
-                <h3 className="text-base font-semibold sm:text-lg">{competition}</h3>
+                <h3 className="text-base font-semibold sm:text-lg">{competition.split(/(サッカー選手権大会)/).map((part, index) => part === "サッカー選手権大会" ? <span key={index} className="inline-block">{part}</span> : part)}</h3>
                 <ul className="mt-1">
                   {records.map(({ years, achievements }) => (
                     <li key={years}>

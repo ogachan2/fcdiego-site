@@ -14,8 +14,8 @@ const teams = [
 ];
 
 function keepTermsTogether(text: string) {
-  return text.split(/(社会人リーグ|大学同好会)/).map((part, index) => (
-    part === "社会人リーグ" || part === "大学同好会"
+  return text.split(/(社会人リーグ|大学同好会|選抜チームです。|出場しています！|に出場できます！|メンバーもいます[。！]|中心のチームです。)/).map((part, index) => (
+    /^(社会人リーグ|大学同好会|選抜チームです。|出場しています！|に出場できます！|メンバーもいます[。！]|中心のチームです。)$/.test(part)
       ? <span key={index} className="inline-block">{part}</span>
       : part
   ));

@@ -15,6 +15,14 @@ const recruitment = [
     detail: "練習や試合、合宿なども一緒に楽しみましょう！写真や動画の撮影、SNSの更新などもお願いしています！" },
 ];
 
+function keepPhrasesTogether(text: string) {
+  return text.split(/(これから始めたい人も大歓迎です！|大歓迎です！|SNSの更新なども|お願いしています！)/).map((part, index) => (
+    /^(これから始めたい人も大歓迎です！|大歓迎です！|SNSの更新なども|お願いしています！)$/.test(part)
+      ? <span key={index} className="inline-block">{part}</span>
+      : part
+  ));
+}
+
 export default function JoinPage() {
   return (
     <>
@@ -29,8 +37,8 @@ export default function JoinPage() {
               <div>
                 <h2 className="display-heading text-5xl sm:text-6xl">{item.key}</h2>
                 <p className="mt-3 text-lg font-semibold">{item.title}</p>
-                <p className="mt-6 max-w-md text-pretty text-sm leading-7">{item.text}</p>
-                <p className="mt-4 max-w-md text-sm leading-7">{(item.detail.match(/[^。！？]+[。！？]?/g) ?? []).map((sentence) => <span key={sentence} className="block text-balance">{sentence}</span>)}</p>
+                <p className="mt-6 max-w-md text-pretty text-sm leading-7">{keepPhrasesTogether(item.text)}</p>
+                <p className="mt-4 max-w-md text-sm leading-7">{(item.detail.match(/[^。！？]+[。！？]?/g) ?? []).map((sentence) => <span key={sentence} className="block text-balance">{keepPhrasesTogether(sentence)}</span>)}</p>
               </div>
             </section>
           ))}
